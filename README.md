@@ -1,1 +1,2 @@
-# Group 41
+# Address Book
+A Python application that can manage addresses, contact information and more.
