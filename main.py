@@ -52,7 +52,7 @@ class User(object):
         file = path.get_value()
         for i in file:
             self.address_book.add_address(i)
-            
+
 class AddressBook(object):
     def __init__(self,addresses:list[Address]) -> None: 
         self.addresses = addresses
@@ -69,7 +69,7 @@ class AddressBook(object):
     def add_address(self,address: Address) -> None:
         """add address to the addressbook"""
         self.addresses.append(address)
-        
+    
     def edit_address(self,Address,attribute:str, value:str) -> None:
         """edit address of the edit book"""
         self.addresses[self.addresses.index(Address)].attribute = value
