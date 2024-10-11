@@ -57,6 +57,15 @@ class AddressBook(object):
     def __init__(self,addresses:list[Address]) -> None: 
         self.addresses = addresses
     
+    def display_addresses(self,attribute: list[Address] | None) -> None:
+        """display a selection of  addresses"""
+        if attribute:
+            for i in attribute:
+                i.display_address()
+        else:
+            for i in self.addresses:
+                i.display_address()
+    
     def search_address(self,attribute:str, value:str | None) -> list[Address]:
         """search addresses by attribute and value (optional)"""
         if value:
