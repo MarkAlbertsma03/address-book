@@ -1,81 +1,95 @@
 from __future__ import annotations
-import os
-import pickle as pk
-import shutil as sh
-import typing as tp
-import datetime as dt
-import os
 
+import date as dt
+import enumerables as eb
+import file as fl
+import profile as pf
 
 class User(object):
-    def __init__(self, username:str,email:str,address:Address | None,\
-                 address_book:AddressBook | None) -> None:
+    
+    def __init__(self, username: str, email: str, address: Address,
+                 address_book: AddressBook) -> None:
         self.username = username
         self.email = email
         self.address = address
         self.address_book = address_book
     
-    def update_username(self,username:str) -> None:
+    def update_username(self, username: str) -> None:
         """Updates the username of the user."""
+        
         if not isinstance(username, str):
             raise TypeError("unsupported operand type(s) for update_username: "
                             f"'{type(self).__name__}' and '{type(username).__name__}'")
-        self.username = username
         
-    def update_email(self,email:str) -> None:
-        """Updates the email of the user"""
+        self.username = username
+    
+    def update_email(self, email: str) -> None:
+        """Updates the email of the user."""
+        
         if not isinstance(email, str):
-            raise TypeError("unsupported operand type(s) for update_username: "
+            raise TypeError("unsupported operand type(s) for update_email: "
                             f"'{type(self).__name__}' and '{type(email).__name__}'")
+        
         self.email = email
-
-    def edit_own_address(self, address:Address) -> None:
-        """edit the address of the user"""
+    
+    def edit_own_address(self, address: Address) -> None:
+        """Changes the address of the user."""
+        
         if not isinstance(address, Address):
-            raise TypeError("unsupported operand type(s) for update_username: "
+            raise TypeError("unsupported operand type(s) for edit_own_address: "
                             f"'{type(self).__name__}' and '{type(address).__name__}'")
+        
         self.address = Address
     
     def get_address_book(self) -> AddressBook:
-        """get the address book of user"""
-        return self.AddressBook
+        """Get the address book of the user."""
+        
+        return self.address_book
     
-    def export_addresses(self,selection: list[Address], path:Pickle) -> Pickle:
-        """export a selection of addresses"""
-        # if not isinstance(selection, Address):
-        #     raise TypeError("unsupported operand type(s) for update_username: "
-        #                     f"'{type(self).__name__}' and '{type(selection).__name__}'")
-        path.set_value(selection)
+    def export_addresses(self, selection: list[Address], path: str) -> None:
+        """Export a selection of addresses in a file."""
+        if not isinstance(selection, list):
+            raise TypeError("unsupported operand type(s) for export_addresses: "
+                            f"'{type(self).__name__}' and '{type(selection).__name__}'")
+        
+        file = fl.Pickle(path)
+        file.set_value(selection)
     
-    def import_addresses(self,path: Pickle) -> None:
-        """import a selection of addresses from a file"""
-        file = path.get_value()
-        for i in file:
-            self.address_book.add_address(i)
+    def import_addresses(self, path: str) -> list[Address]:
+        """Import a list of addresses from a file."""
+        
+        file = fl.Pickle(path)
+        selection = file.get_value()
+        
+        for address in selection:
+            self.address_book.add_address(address)
 
 class AddressBook(object):
-    def __init__(self,addresses:list[Address]) -> None: 
+    
+    def __init__(self, addresses: list[Address]) -> None:
         self.addresses = addresses
     
-    def display_addresses(self,attribute: list[Address] | None) -> None:
-        """display a selection of  addresses"""
-        if attribute:
-            for i in attribute:
-                i.display_address()
+    def display_addresses(self, addresses: list[Address]) -> None:
+        """Display a selection of addresses."""
+        
+        if addresses:
+            print(address for address in addresses)
         else:
-            for i in self.addresses:
-                i.display_address()
+            print(address for address in self.addresses)
     
-    def add_address(self,address: Address) -> None:
-        """add address to the addressbook"""
+    def add_address(self, address: Address) -> None:
+        """Add an address to the address book."""
+        
         self.addresses.append(address)
     
-    def edit_address(self,Address,attribute:str, value:str) -> None:
-        """edit address of the edit book"""
+    def edit_address(self, addresss: Address, attribute: eb.Attribute, value: str) -> None:
+        """Edit an address in the address book."""
+        
         self.addresses[self.addresses.index(Address)].attribute = value
     
-    def search_address(self,attribute:str, value:str | None) -> list[Address]:
-        """search addresses by attribute and value (optional)"""
+    def search_address(self, attribute: eb.Attribute, value: str) -> list[Address]:
+        """Search addresses by attribute and value."""
+        
         if value:
             if attribute == 'first_name':
                 lijst =  [addresses for addresses in self.addresses if addresses.first_name == value]
@@ -104,24 +118,17 @@ class AddressBook(object):
             if attribute == 'creation_date':
                 lijst =  [addresses for addresses in self.addresses if addresses.creation_date]
             self.display_addresses(lijst)
-        # newlist = list()
-        # for i in lijst:
-        #     string = ''
-        #     string += i.first_name
-        #     if i.middle_names:
-        #         string += ' '.join(i.middle_names)+' '
-        #     string += i.last_name
-        #     newlist.append(string)
-        # return newlist, lijst
     
-    def remove_address(self,address:Address) -> None: 
-        """remove address"""
+    def remove_address(self, address: Address) -> None: 
+        """Removes an address from the address book."""
+        
         self.addresses.remove(address)
-    
+
 class Address(object):
-    def __init__(self,first_name:str,middle_names:list[str] | None,\
-                 last_name:str,phone_number:str,email:str,\
-                 social_media:SocialMedia | None,profile_picture:ProfilePicture | None) -> None: 
+    
+    def __init__(self, first_name: str, middle_names: list[str], last_name: str,
+                 phone_number: str, email: str, social_media: pf.SocialMedia, 
+                 profile_picture: pf.ProfilePicture) -> None:
         self.first_name = first_name
         self.middle_names = middle_names
         self.last_name = last_name
@@ -129,14 +136,15 @@ class Address(object):
         self.email = email
         self.social_media = social_media
         self.profile_picture = profile_picture
-        self.creation_date = Date()
-        
+        self.creation_date = dt.Date()
+    
     def display_address(self):
-        """display the address"""
-        string = '\n'
-        string += f'Name: {self.first_name} '
+        """Displays the address."""
+        
+        string = "\n"
+        string += f"Name: {self.first_name} "
         if self.middle_names:
-            string += ' '.join(self.middle_names)+' '
+            string += " ".join(self.middle_names) + " "
         string += self.last_name
         if self.phone_number:
             string += f"\nPhone number: {self.phone_number}"
@@ -145,7 +153,6 @@ class Address(object):
         if self.social_media:
             string += f"\nSocial media: {str(self.social_media)}"
         if self.profile_picture:
-            pass # later when we add UI
+            self.profile_picture.display_picture()
         string += f"\nCreation date: {str(self.creation_date)}"
         print(string)
-        
