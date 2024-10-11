@@ -70,6 +70,10 @@ class AddressBook(object):
         """add address to the addressbook"""
         self.addresses.append(address)
     
+    def edit_address(self,Address,attribute:str, value:str) -> None:
+        """edit address of the edit book"""
+        self.addresses[self.addresses.index(Address)].attribute = value
+    
     def search_address(self,attribute:str, value:str | None) -> list[Address]:
         """search addresses by attribute and value (optional)"""
         if value:
