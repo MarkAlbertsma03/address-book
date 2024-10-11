@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Oct 10 19:25:33 2024
-
-@author: joach
-"""
-
 from __future__ import annotations
 import os
 import pickle as pk
@@ -59,7 +52,7 @@ class User(object):
         file = path.get_value()
         for i in file:
             self.address_book.add_address(i)
-            
+
 class AddressBook(object):
     def __init__(self,addresses:list[Address]) -> None: 
         self.addresses = addresses
