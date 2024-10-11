@@ -66,6 +66,10 @@ class AddressBook(object):
             for i in self.addresses:
                 i.display_address()
     
+    def add_address(self,address: Address) -> None:
+        """add address to the addressbook"""
+        self.addresses.append(address)
+    
     def search_address(self,attribute:str, value:str | None) -> list[Address]:
         """search addresses by attribute and value (optional)"""
         if value:
