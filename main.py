@@ -40,6 +40,19 @@ class User(object):
         """get the address book of user"""
         return self.AddressBook
     
+    def export_addresses(self,selection: list[Address], path:Pickle) -> Pickle:
+        """export a selection of addresses"""
+        # if not isinstance(selection, Address):
+        #     raise TypeError("unsupported operand type(s) for update_username: "
+        #                     f"'{type(self).__name__}' and '{type(selection).__name__}'")
+        path.set_value(selection)
+    
+    def import_addresses(self,path: Pickle) -> None:
+        """import a selection of addresses from a file"""
+        file = path.get_value()
+        for i in file:
+            self.address_book.add_address(i)
+
 class AddressBook(object):
     def __init__(self,addresses:list[Address]) -> None: 
         self.addresses = addresses
