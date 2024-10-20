@@ -9,4 +9,4 @@ def test_fail():
     assert 0
 
 if __name__ == "__main__":
-    os.system("pytest")
+    os.system(f"pytest {os.path.basename(__file__)}")

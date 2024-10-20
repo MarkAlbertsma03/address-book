@@ -1,11 +1,8 @@
+import os
+
 import unittest
-import pytest
 
 from main import Address, AddressBook, User
-import date
-import file
-import profile
-import enumerables
 
 kaas = Address('joggy', ['van', 'der'],'kook', '+31 06 83022579', 'joggy@gmail.com', 'media', 'pictoer.txt')
 worst = Address('worst', ['hoge', 'bomen', 'zullen'],'worstjes', None, 'worstjes@yahoo.com', 'media', 'pictoer.txt')
@@ -29,3 +26,6 @@ class Testdisplaybook(unittest.TestCase):
         boektest.add_address(poep)
         boektest.add_address(worst)
         assert boektest.addresses == boek.addresses
+
+if __name__ == "__main__":
+    os.system(f"pytest {os.path.basename(__file__)}")
