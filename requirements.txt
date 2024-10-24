@@ -2,3 +2,4 @@ mutmut
 pytest
 pytest-cov
 script-utilities
+tabulate
