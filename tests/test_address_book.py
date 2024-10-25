@@ -7,29 +7,105 @@ import media as md
 import enumerables as eb
 
 
-mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
-joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
-jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
-                [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+# mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+#                 [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+# joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
+#                 [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+# jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
+#                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
 
-address_book = AddressBook([mark, joachim, jinny])
+# address_book = AddressBook([mark, joachim, jinny])
 
-print(address_book.search_address(eb.Platform.Discord))
+def test_add_address_valid():
+    address_book = AddressBook([])
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    address_book.add_address(mark)
+    assert [mark] == address_book.addresses
 
-address_book.display_addresses()
-
-class Test_address_book(unittest.TestCase):
-    def test_add_address_valid(self):
+def test_add_address_valid():
+    try:
         address_book = AddressBook([])
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
                 [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
-        address_book.add_adress(mark)
-        self.assertIn(mark,address_book.adresses)
+        address_book.add_address(8)
+    except TypeError:
+        assert True
 
-    def test_add_address_invalid(self):
-        kaas
+def test_search_address_valid():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark,jinny])
+    kaas = address_book.search_address(eb.Attribute.email, "ma@gmail.com")
+    assert kaas == [mark]
+
+def test_search_address_invalid():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", None,
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark,jinny])
+    kaas = address_book.search_address(eb.Attribute.email, "ma@gmail.com")
+    assert kaas == []
+
+def test_edit_address_valid():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", None,
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark,jinny])
+    address_book.edit_address(jinny,eb.Attribute.email,"winny@ju.com")
+    assert jinny.email == "winny@ju.com"
+    address_book.edit_address(jinny,eb.Attribute.phone_number,"+31 7 0")
+    assert jinny.phone_number == "+31 7 0"
+    address_book.edit_address(jinny,eb.Attribute.first_name,"jinny")
+    assert jinny.first_name == 'jinny'
+    address_book.edit_address(jinny,eb.Attribute.middle_name,['jeinny'])
+    assert jinny.middle_names == ['jeinny']
+    address_book.edit_address(jinny,eb.Attribute.last_name,"wu")
+    assert jinny.last_name == 'wu'
+    
+
+def test_edit_address_invalid_address():
+    try:
+        jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+        address_book = AddressBook([jinny])
+        address_book.edit_address(8,eb.Attribute.email,"winny@ju.com")
+    except TypeError:
+        assert True        
+
+def test_edit_address_invalid_attribute():
+    try:
+        email = 'email'
+        jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+        address_book = AddressBook([jinny])
+        address_book.edit_address(jinny,email,"winny@ju.com")
+    except TypeError:
+        assert True
+
+def test_edit_address_invalid_value():
+    try:
+        jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+        address_book = AddressBook([jinny])
+        address_book.edit_address(jinny,eb.Attribute.email,6)
+    except TypeError:
+        assert True
+
+def test_edit_address_unknown_address():
+    try:
+        jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+        address_book = AddressBook([])
+        address_book.edit_address(jinny,eb.Attribute.email,"winny@ju.com")
+    except ValueError:
+        assert True
+
+
 
 if __name__ == "__main__":
     os.system(f"pytest {os.path.basename(__file__)}")

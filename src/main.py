@@ -148,7 +148,7 @@ class AddressBook(object):
             raise TypeError("unsupported type for attribute: "
                             f"'{type(attribute).__name__}'")
         
-        if not isinstance(value, str | list[str]):
+        if not isinstance(value, str | list):
             raise TypeError("unsupported type for value: "
                             f"'{type(value).__name__}'")
         
@@ -177,8 +177,8 @@ class AddressBook(object):
                 else:
                     address.social_media.append(md.SocialMedia(attribute, value))
         
-        self.addresses.remove_address(old_address)
-        self.addresses.add_address(address)
+        self.remove_address(old_address)
+        self.add_address(address)
     
     def search_address(self, attribute: eb.Attribute | eb.Platform,
                        value: str = None) -> list[Address]:
