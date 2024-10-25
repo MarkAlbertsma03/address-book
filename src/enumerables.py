@@ -6,8 +6,6 @@ class Attribute(en.Enum):
     last_name = en.auto()
     phone_number = en.auto()
     email = en.auto()
-    social_media = en.auto()
-    creation_date = en.auto()
 
 class Platform(en.Enum):
     Discord = en.auto()
