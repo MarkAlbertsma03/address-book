@@ -25,11 +25,6 @@ class File(object):
         
         return os.path.exists(self.path)
     
-    def __del__(self) -> None:
-        """Deletes a file."""
-        
-        os.remove(self.path)
-    
     def rename(self, filename: str) -> None:
         """Renames a file."""
         
@@ -88,6 +83,11 @@ class File(object):
         
         sh.copyfile(self.path, path)
         return File(path)
+    
+    def delete(self) -> None:
+        """Deletes a file."""
+        
+        os.remove(self.path)
 
 class Pickle(File):
     
