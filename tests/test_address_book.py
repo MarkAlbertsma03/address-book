@@ -40,6 +40,38 @@ def test_search_address_valid():
     address_book = AddressBook([mark,jinny])
     kaas = address_book.search_address(eb.Attribute.email, "ma@gmail.com")
     assert kaas == [mark]
+    kaas = address_book.search_address(eb.Attribute.phone_number, "+31 6 2")
+    assert kaas == [jinny]
+    kaas = address_book.search_address(eb.Attribute.first_name, "Jinny")
+    assert kaas == [jinny]
+    kaas = address_book.search_address(eb.Attribute.last_name, "Albertsma")
+    assert kaas == [mark]
+    kaas = address_book.search_address(eb.Attribute.middle_name, "Kwark")
+    assert kaas == [mark]
+
+def test_search_address_valid_attribute():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark,jinny])
+    invalid = "invalid"
+    try:
+        kaas = address_book.search_address(invalid, "ma@gmail.com")
+    except TypeError:
+        assert True
+
+def test_search_address_valid_value():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark,jinny])
+    invalid = "invalid"
+    try:
+        kaas = address_book.search_address(eb.Attribute.email, 9)
+    except TypeError:
+        assert True
 
 def test_search_address_invalid():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", None,
