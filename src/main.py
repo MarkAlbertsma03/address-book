@@ -233,35 +233,6 @@ class AddressBook(object):
                 matching_addresses.append(address)
         
         return matching_addresses
-        
-        if value:
-            if attribute == 'first_name':
-                lijst =  [addresses for addresses in self.addresses if addresses.first_name == value]
-            if attribute == 'last_name':
-                lijst =  [addresses for addresses in self.addresses if addresses.last_name == value]
-            if attribute == 'phone_number':
-                lijst =  [addresses for addresses in self.addresses if addresses.phone_number == value]
-            if attribute == 'email':
-                lijst =  [addresses for addresses in self.addresses if addresses.email == value]
-            if attribute == 'social_media':
-                lijst =  [addresses for addresses in self.addresses if addresses.social_media == value]
-            if attribute == 'creation_date':
-                lijst =  [addresses for addresses in self.addresses if addresses.creation_date == value]
-            self.display_addresses(lijst)
-        if not value:
-            if attribute == 'first_name':
-                lijst =  [addresses for addresses in self.addresses if addresses.first_name]
-            if attribute == 'last_name':
-                lijst =  [addresses for addresses in self.addresses if addresses.last_name]
-            if attribute == 'phone_number':
-                lijst =  [addresses for addresses in self.addresses if addresses.phone_number]
-            if attribute == 'email':
-                lijst =  [addresses for addresses in self.addresses if addresses.email]
-            if attribute == 'social_media':
-                lijst =  [addresses for addresses in self.addresses if addresses.social_media]
-            if attribute == 'creation_date':
-                lijst =  [addresses for addresses in self.addresses if addresses.creation_date]
-            self.display_addresses(lijst)
     
     def remove_address(self, address: Address) -> None: 
         """Removes an address from the address book."""
