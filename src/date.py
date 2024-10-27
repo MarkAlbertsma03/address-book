@@ -9,7 +9,7 @@ class Date(object):
                  month: int = dt.date.today().month,
                  day: int = dt.date.today().day) -> None:
         # Check if month is valid
-        if not 1 <= month < 12:
+        if not 1 <= month <= 12:
             raise ValueError(f"month '{month}' does not exist")
         
         # Check if day is valid
