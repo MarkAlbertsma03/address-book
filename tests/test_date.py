@@ -7,9 +7,9 @@ import date as dt
 def test_creation():
     today = dt.Date()
     
-    assert today.year == dm.date.today().year, "Year does not match."
-    assert today.month == dm.date.today().month, "Month does not match."
-    assert today.day == dm.date.today().day, "Day does not match."
+    assert today.year == dm.date.today().year
+    assert today.month == dm.date.today().month
+    assert today.day == dm.date.today().day
 
 def test_month_zero():
     with pt.raises(ValueError):
