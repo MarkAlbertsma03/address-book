@@ -1,6 +1,7 @@
 from __future__ import annotations
 import os
 import tabulate as tl
+import typing as tp
 
 import date as dt
 import enumerables as eb
@@ -333,6 +334,17 @@ class Address(object):
                         return True
             case _:
                 return False
+            
+    def __eq__(self, other: tp.Self) -> bool:
+        """Returns true if the names of the addresses match."""
+        
+        if not isinstance(other, Address):
+            raise TypeError("unsupported operand type(s) for '==': "
+                            f"'{type(self).__name__}' and '{type(other).__name__}'")
+        
+        return (self.first_name == other.first_name and
+                self.last_name == other.last_name and
+                self.middle_names == other.middle_names)
     
     def display_address(self) -> None:
         """Displays the address."""
