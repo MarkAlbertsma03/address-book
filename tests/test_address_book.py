@@ -137,6 +137,26 @@ def test_edit_address_unknown_address():
     except ValueError:
         assert True
 
+def test_remove_address():
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([jinny])
+    address_book.remove_address(jinny)
+    assert address_book.addresses == []
+    try:
+        mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+        assert address_book.remove_address(mark)
+    except ValueError:
+        assert True
+
+def test_display_addresses():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
+                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark,jinny])
+    address_book.display_addresses()
 
 
 if __name__ == "__main__":

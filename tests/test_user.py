@@ -5,6 +5,9 @@ import unittest
 from main import Address, AddressBook, User
 import media as md
 import enumerables as eb
+import pickle as pk
+from file import Pickle
+
 
 
 def test_user_init():
@@ -124,3 +127,26 @@ def test_user_edit_own_address_invalid():
         joggy.edit_own_address(invalid_address)
     except TypeError:
         assert True
+
+def test_export_address():
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+    joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
+                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
+                    [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark, joachim, jinny])
+    joggy = User('Joggy123','joggy@yahoo.com',address_book,joachim)
+    path = os.path.join(os.getcwd(), "test.pkl")
+    pickle = Pickle(path)
+    selection = joggy.address_book.search_address(eb.Attribute.first_name, None)
+    joggy.export_addresses(selection,path)
+
+def test_import_addresses():
+    address_book = AddressBook([])
+    joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
+                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+    joggy = User('Joggy123','joggy@yahoo.com',address_book,joachim)
+    path = os.path.join(os.getcwd(), "test.pkl")
+    pickle = Pickle(path)
+    joggy.import_addresses(path)
