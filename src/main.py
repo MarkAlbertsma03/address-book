@@ -358,17 +358,3 @@ class Address(object):
         self.profile_picture.display_picture()
         
         print(tl.tabulate(table, tablefmt = "fancy_grid"))
-
-# if __name__ == "__main__":
-#     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-#                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
-#     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-#                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
-#     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
-#                    [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
-    
-#     address_book = AddressBook([mark, joachim, jinny])
-    
-#     print(address_book.search_address(eb.Platform.Discord))
-    
-#     address_book.display_addresses()
