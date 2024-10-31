@@ -4,7 +4,7 @@ import pytest as pt
 
 import date as dt
 
-def test_creation():
+def test_initialisation():
     today = dt.Date()
     
     assert today.year == dm.date.today().year
