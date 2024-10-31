@@ -137,16 +137,26 @@ def test_export_address():
                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark, joachim, jinny])
     joggy = User('Joggy123','joggy@yahoo.com',address_book,joachim)
-    path = os.path.join(os.getcwd(), "test.pkl")
+    path = os.path.join(os.getcwd(), "test_export.pkl")
     pickle = Pickle(path)
     selection = joggy.address_book.search_address(eb.Attribute.first_name, None)
     joggy.export_addresses(selection,path)
 
 def test_import_addresses():
-    address_book = AddressBook([])
+    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
+                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
                     [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
+                    [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+    address_book = AddressBook([mark, joachim, jinny])
     joggy = User('Joggy123','joggy@yahoo.com',address_book,joachim)
-    path = os.path.join(os.getcwd(), "test.pkl")
+    path = os.path.join(os.getcwd(), "test_import.pkl")
+    pickle = Pickle(path)
+    selection = joggy.address_book.search_address(eb.Attribute.first_name, None)
+    joggy.export_addresses(selection,path)
+    address_book = AddressBook([])
+    joggy = User('Joggy123','joggy@yahoo.com',address_book,None)
+    path = os.path.join(os.getcwd(), "test_import.pkl")
     pickle = Pickle(path)
     joggy.import_addresses(path)
