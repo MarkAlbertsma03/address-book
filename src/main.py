@@ -1,6 +1,7 @@
 from __future__ import annotations
 import os
 import tabulate as tl
+import typing as tp
 
 import date as dt
 import enumerables as eb
@@ -148,7 +149,7 @@ class AddressBook(object):
             raise TypeError("unsupported type for attribute: "
                             f"'{type(attribute).__name__}'")
         
-        if not isinstance(value, str | list[str]):
+        if not isinstance(value, str | list):
             raise TypeError("unsupported type for value: "
                             f"'{type(value).__name__}'")
         
@@ -177,8 +178,8 @@ class AddressBook(object):
                 else:
                     address.social_media.append(md.SocialMedia(attribute, value))
         
-        self.addresses.remove_address(old_address)
-        self.addresses.add_address(address)
+        self.remove_address(old_address)
+        self.add_address(address)
     
     def search_address(self, attribute: eb.Attribute | eb.Platform,
                        value: str = None) -> list[Address]:
@@ -333,6 +334,17 @@ class Address(object):
                         return True
             case _:
                 return False
+            
+    def __eq__(self, other: tp.Self) -> bool:
+        """Returns true if the names of the addresses match."""
+        
+        if not isinstance(other, Address):
+            raise TypeError("unsupported operand type(s) for '==': "
+                            f"'{type(self).__name__}' and '{type(other).__name__}'")
+        
+        return (self.first_name == other.first_name and
+                self.last_name == other.last_name and
+                self.middle_names == other.middle_names)
     
     def display_address(self) -> None:
         """Displays the address."""
@@ -358,17 +370,3 @@ class Address(object):
         self.profile_picture.display_picture()
         
         print(tl.tabulate(table, tablefmt = "fancy_grid"))
-
-if __name__ == "__main__":
-    mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
-    joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                   [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
-    jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
-                   [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
-    
-    address_book = AddressBook([mark, joachim, jinny])
-    
-    print(address_book.search_address(eb.Platform.Discord))
-    
-    address_book.display_addresses()
