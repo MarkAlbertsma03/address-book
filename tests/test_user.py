@@ -8,9 +8,9 @@ import media as md
 
 def test_initialisation():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                      [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark, joachim, jinny])
@@ -26,9 +26,9 @@ def test_initialisation():
 def test_initialisation_wrong_type_for_username():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -39,9 +39,9 @@ def test_initialisation_wrong_type_for_username():
 def test_initialisation_wrong_type_for_email():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -52,7 +52,7 @@ def test_initialisation_wrong_type_for_email():
 def test_initialisation_wrong_type_for_address_book():
     with pt.raises(TypeError):
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         address_book = {1, 2, 3}
         username = "Joggy123"
         email = "joggy@yahoo.com"
@@ -61,9 +61,9 @@ def test_initialisation_wrong_type_for_address_book():
 def test_initialisation_wrong_type_for_address():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -73,9 +73,9 @@ def test_initialisation_wrong_type_for_address():
 
 def test_update_username():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                      [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark, joachim, jinny])
@@ -89,9 +89,9 @@ def test_update_username():
 def test_update_username_wrong_type():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -103,9 +103,9 @@ def test_update_username_wrong_type():
 
 def test_update_email():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                      [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark, joachim, jinny])
@@ -119,9 +119,9 @@ def test_update_email():
 def test_update_email_wrong_type():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -133,9 +133,9 @@ def test_update_email_wrong_type():
 
 def test_edit_own_address():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                      [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark, joachim, jinny])
@@ -151,9 +151,9 @@ def test_edit_own_address():
 def test_edit_own_address_wrong_type():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -166,9 +166,9 @@ def test_edit_own_address_wrong_type():
 
 def test_export_addresses():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                      [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark, joachim, jinny])
@@ -188,9 +188,9 @@ def test_export_addresses():
 def test_export_addresses_wrong_type_for_selection():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -205,9 +205,9 @@ def test_export_addresses_wrong_type_for_selection():
 def test_export_addresses_wrong_value_for_selection():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])
@@ -221,9 +221,9 @@ def test_export_addresses_wrong_value_for_selection():
 
 def test_import_addresses():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                      [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
     address_book = AddressBook()
     username = "Joggy123"
     email = "joggy@yahoo.com"
@@ -241,7 +241,7 @@ def test_import_addresses():
 def test_import_addresses_wrong_type_for_selection():
     with pt.raises(TypeError):
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         address_book = AddressBook()
         username = "Joggy123"
         email = "joggy@yahoo.com"
@@ -259,9 +259,9 @@ def test_import_addresses_wrong_type_for_selection():
 def test_import_addresses_wrong_value_for_selection():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                    [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         joachim = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
-                        [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+                          [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", "jw@gmail.com",
                         [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark, joachim, jinny])

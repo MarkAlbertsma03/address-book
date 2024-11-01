@@ -78,7 +78,7 @@ def test_display_addresses_wrong_value_for_addresses():
 def test_add_address():
     address_book = AddressBook([])
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     
     address_book.add_address(mark)
     assert address_book.addresses == [mark]
@@ -86,16 +86,16 @@ def test_add_address():
 def test_add_address_wrong_type():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         address_book = AddressBook([mark])
         
         address_book.add_address(3.141592653589793)
 
 def test_edit_address():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", None,
-            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                    [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark,jinny])
     
     address_book.edit_address(jinny, eb.Attribute.first_name, "Karel")
@@ -116,36 +116,36 @@ def test_edit_address():
 def test_edit_address_wrong_type_for_address():
     with pt.raises(TypeError):
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([jinny])
         address_book.edit_address(8, eb.Attribute.email, "winny@ju.com")     
 
 def test_edit_address_wrong_type_for_attribute():
     with pt.raises(TypeError):
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([jinny])
         address_book.edit_address(jinny, [1, 2, 3], "winny@ju.com")
 
 def test_edit_address_wrong_type_for_value():
     with pt.raises(TypeError):
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([jinny])
         address_book.edit_address(jinny, eb.Attribute.email, {5, 6, 7})
 
 def test_edit_address_with_unknown_address():
     with pt.raises(ValueError):
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([])
         address_book.edit_address(jinny, eb.Attribute.email, "winny@ju.com")
 
 def test_search_address():
     mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                   [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                 [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                    [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([mark,jinny])
     
     result = address_book.search_address(eb.Attribute.first_name, "Jinny")
@@ -164,24 +164,24 @@ def test_search_address():
 def test_search_address_wrong_type_for_attribute():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark,jinny])
         address_book.search_address(85.37, "ma@gmail.com")
 
 def test_search_address_wrong_type_for_value():
     with pt.raises(TypeError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-                [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark,jinny])
         address_book.search_address(eb.Attribute.email, {3, 4, 5})
 
 def test_remove_address():
     jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                    [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
     address_book = AddressBook([jinny])
     
     address_book.remove_address(jinny)
@@ -190,9 +190,9 @@ def test_remove_address():
 def test_remove_address_with_unknown_address():
     with pt.raises(ValueError):
         mark = Address("Mark", "Albertsma", ["Kwark"], "+31 6 0", "ma@gmail.com",
-            [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
+                       [md.SocialMedia(eb.Platform.Discord, "MarkAlbertsma03")])
         jinny = Address("Jinny", "Wu", ["Jeinny"], "+31 6 2", None,
-                     [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
+                        [md.SocialMedia(eb.Platform.Snapchat, "Eitje")])
         address_book = AddressBook([mark])
         address_book.remove_address(jinny)
 
