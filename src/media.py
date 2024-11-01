@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import script_utilities.functions as ft
+import typing as tp
 
 import enumerables as eb
 import file as fl
@@ -33,6 +34,11 @@ class SocialMedia(object):
         """Displays the platform and username."""
         
         return f"{self.platform.name}: {self.username}"
+    
+    def __eq__(self, other: tp.Self) -> bool:
+        """Returns true if the platform and usernames of the social media match."""
+        
+        return self.platform == other.platform and self.username == other.username
 
 class ProfilePicture(object):
     
