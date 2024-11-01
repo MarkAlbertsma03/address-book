@@ -77,6 +77,11 @@ def test_initialisation_wrong_type_for_profile_picture():
         joggy = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
                         [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")], 123)
 
+def test_representation():
+    joggy = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
+                    [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])
+    assert repr(joggy) == "Joachim Anemaet"
+
 def test_contains():
     joggy = Address("Joachim", "Anemaet", ["Joggy"], "+31 6 1", "ja@gmail.com",
                     [md.SocialMedia(eb.Platform.Instagram, "Boulderaar")])

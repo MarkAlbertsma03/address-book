@@ -93,7 +93,7 @@ def test_move_down_wrong_type():
         file = fl.File(path)
         open(path, "x")
         
-        file.move_down("test-move-down", "1", "2")
+        file.move_down("test-move-down", "1")
     
     os.remove(path)
 

@@ -22,12 +22,26 @@ def test_representation():
     assert repr(pickle) == "a: None"
     os.remove(path)
 
+def test_string():
+    path = os.path.join(os.getcwd(), "a.pkl")
+    pickle = fl.Pickle(path)
+    
+    assert str(pickle) == "a: None"
+    os.remove(path)
+
 def test_get_value():
     path = os.path.join(os.getcwd(), "a.pkl")
     pickle = fl.Pickle(path)
     
     assert pickle.get_value() is None
     os.remove(path)
+
+def test_get_value_without_file():
+    path = os.path.join(os.getcwd(), "a.pkl")
+    pickle = fl.Pickle(path)
+    os.remove(path)
+    
+    assert pickle.get_value() is None
 
 def test_set_value():
     path = os.path.join(os.getcwd(), "a.pkl")

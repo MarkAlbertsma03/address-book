@@ -91,6 +91,10 @@ def test_string_both_less_than_ten():
     test = dt.Date(2024, 5, 5)
     assert str(test) == "05-05-2024"
 
+def test_representation():
+    test = dt.Date(2024, 5, 3)
+    assert repr(test) == "03-05-2024"
+
 def test_addition():
     test = dt.Date(2024, 1, 1)
     test += 40
